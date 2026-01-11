@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Ulun Danu Beratan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2>Masuk ke Akun</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="loginUsername" placeholder="Masukkan username" required>
+        </div>
+
+        <div class="form-group">
+          <label>Kata Sandi</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan kata sandi" required>
+        </div>
+
+        <button type="submit" class="btn-auth">Login</button>
+
+        <p class="bottom-text">
+          Belum punya akun? <a href="signup.html">Daftar di sini</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+<!-- POPUP -->
+<div class="popup" id="popupSuccess">
+  <div class="popup-content">
+    <h3>Pendaftaran Berhasil 🎉</h3>
+    <p>Akun kamu berhasil dibuat. Silakan login untuk melanjutkan.</p>
+    <button id="okBtn">Oke</button>
+  </div>
+</div>
+<!-- POPUP -->
+<div class="popup" id="popupError">
+  <div class="popup-content">
+    <h3>Login Gagal 😕</h3>
+    <p>Username atau kata sandi salah. Silakan coba lagi.</p>
+    <button id="closePopup">Tutup</button>
+  </div>
+</div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const popupError = document.getElementById("popupError");
+const closePopup = document.getElementById("closePopup");
+
+loginForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById("loginUsername").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  const foundUser = users.find(u => u.username === username && u.password === password);
+
+  if (foundUser) {
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("currentUser", JSON.stringify(foundUser));
+    window.location.href = "index.html";
+  } else {
+    popupError.classList.add("show");
+  }
+});
+
+closePopup.addEventListener("click", () => {
+  popupError.classList.remove("show");
+});
+</script>
+
+</body>
+</html>
